@@ -101,6 +101,14 @@ A comprehensive backend API for managing vehicle rentals, bookings, customers, a
    - Never commit the `.env` file to version control
    - Keep your `SECRET_KEY` secure and never share it publicly
    - Replace all placeholder values with your actual credentials
+   
+   **For Neon DB (Serverless PostgreSQL):**
+   
+   - Get your connection string from Neon dashboard
+   - Format: `postgresql://username:password@ep-xxx-xxx.region.aws.neon.tech/dbname?sslmode=require`
+   - The connection pool is automatically configured for Neon DB
+   - SSL is enabled by default for Neon connections
+   - Connection pooling settings: min 5, max 20 connections
 
 4. **Database Setup**
    
