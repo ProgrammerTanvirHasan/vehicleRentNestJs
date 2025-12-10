@@ -1,13 +1,6 @@
-# Vehicle Rental System - NestJS Version
+# Vehicle Rental System
 
 A comprehensive backend API for managing vehicle rentals, bookings, customers, and administrative operations built with NestJS framework.
-
-## 🚀 Project Name & Live URL
-
-**Project Name:** Vehicle Rental Server (NestJS)  
-**Live URL:** _[Add your deployment URL here]_
-
----
 
 ## ✨ Features & Technology Stack
 
@@ -65,45 +58,43 @@ A comprehensive backend API for managing vehicle rentals, bookings, customers, a
 ### Installation Steps
 
 1. **Navigate to the project directory**
+
    ```bash
    cd vehicle-rental-nestjs
    ```
 
 2. **Install dependencies**
+
    ```bash
    npm install
    ```
 
 3. **Set up environment variables**
-   
+
    Create a `.env` file in the root directory with the following variables:
-   
+
    ```env
    CONNECTION_STR=postgresql://username:password@localhost:5432/vehicle_rental_db
    PORT=5000
    SECRET_KEY=your-secret-jwt-key-here-minimum-32-characters
    ```
-   
+
    **Environment Variables Explanation:**
-   
    - `CONNECTION_STR` - PostgreSQL database connection string
      - Format: `postgresql://username:password@host:port/database_name`
      - Example: `postgresql://postgres:mypassword@localhost:5432/vehicle_rental_db`
-   
    - `PORT` - Server port number (default: 5000)
      - Example: `5000`
-   
    - `SECRET_KEY` - Secret key for JWT token signing and verification
      - Should be a strong, random string (minimum 32 characters recommended)
      - Example: `my-super-secret-jwt-key-2024-vehicle-rental-system`
-   
+
    **Important Notes:**
    - Never commit the `.env` file to version control
    - Keep your `SECRET_KEY` secure and never share it publicly
    - Replace all placeholder values with your actual credentials
-   
+
    **For Neon DB (Serverless PostgreSQL):**
-   
    - Get your connection string from Neon dashboard
    - Format: `postgresql://username:password@ep-xxx-xxx.region.aws.neon.tech/dbname?sslmode=require`
    - The connection pool is automatically configured for Neon DB
@@ -111,14 +102,15 @@ A comprehensive backend API for managing vehicle rentals, bookings, customers, a
    - Connection pooling settings: min 5, max 20 connections
 
 4. **Database Setup**
-   
+
    The application will automatically create the required tables (`users`, `vehicles`, `bookings`) when you start the server for the first time using TypeORM's synchronize feature.
 
 5. **Start the development server**
+
    ```bash
    npm run start:dev
    ```
-   
+
    The server will start on `http://localhost:5000` (or the port specified in your `.env` file).
 
 ### Available Scripts
@@ -138,10 +130,12 @@ A comprehensive backend API for managing vehicle rentals, bookings, customers, a
 All endpoints are prefixed with `/api/v1`
 
 ### Authentication
+
 - `POST /api/v1/auth/signup` - Register a new user
 - `POST /api/v1/auth/signin` - Login and get JWT token
 
 ### Vehicles
+
 - `GET /api/v1/vehicles` - Get all vehicles (Public)
 - `GET /api/v1/vehicles/:id` - Get vehicle by ID (Public)
 - `POST /api/v1/vehicles` - Create vehicle (Admin only)
@@ -149,12 +143,14 @@ All endpoints are prefixed with `/api/v1`
 - `DELETE /api/v1/vehicles/:id` - Delete vehicle (Admin only)
 
 ### Users
+
 - `GET /api/v1/users` - Get all users (Admin only)
 - `GET /api/v1/users/:id` - Get user by ID (Admin or Own)
 - `PUT /api/v1/users/:id` - Update user (Admin or Own)
 - `DELETE /api/v1/users/:id` - Delete user (Admin only)
 
 ### Bookings
+
 - `POST /api/v1/bookings` - Create booking (Customer or Admin)
 - `GET /api/v1/bookings` - Get all bookings (Role-based)
 - `GET /api/v1/bookings/:id` - Get booking by ID (Role-based)
@@ -165,6 +161,7 @@ All endpoints are prefixed with `/api/v1`
 ## 📝 Example API Requests
 
 ### Register a User
+
 ```bash
 POST /api/v1/auth/signup
 Content-Type: application/json
@@ -179,6 +176,7 @@ Content-Type: application/json
 ```
 
 ### Login
+
 ```bash
 POST /api/v1/auth/signin
 Content-Type: application/json
@@ -190,6 +188,7 @@ Content-Type: application/json
 ```
 
 ### Create a Vehicle (Admin)
+
 ```bash
 POST /api/v1/vehicles
 Authorization: Bearer <admin_token>
@@ -205,6 +204,7 @@ Content-Type: application/json
 ```
 
 ### Create a Booking
+
 ```bash
 POST /api/v1/bookings
 Authorization: Bearer <customer_token>
@@ -218,6 +218,7 @@ Content-Type: application/json
 ```
 
 ### Update Booking (Cancel)
+
 ```bash
 PUT /api/v1/bookings/1
 Authorization: Bearer <customer_token>
@@ -229,6 +230,7 @@ Content-Type: application/json
 ```
 
 ### Update Booking (Mark as Returned - Admin)
+
 ```bash
 PUT /api/v1/bookings/1
 Authorization: Bearer <admin_token>
@@ -298,4 +300,3 @@ vehicle-rental-nestjs/
 ## 📝 License
 
 ISC
-
