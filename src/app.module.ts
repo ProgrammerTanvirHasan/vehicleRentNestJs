@@ -11,6 +11,7 @@ import { AuthModule } from './modules/auth/auth.module';
 import { UsersModule } from './modules/users/users.module';
 import { VehiclesModule } from './modules/vehicles/vehicles.module';
 import { BookingsModule } from './modules/bookings/bookings.module';
+import { HealthModule } from './modules/health/health.module';
 
 @Module({
   imports: [
@@ -58,6 +59,7 @@ import { BookingsModule } from './modules/bookings/bookings.module';
     UsersModule,
     VehiclesModule,
     BookingsModule,
+    HealthModule,
   ],
 })
 export class AppModule {}
